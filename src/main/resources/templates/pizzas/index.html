@@ -1,0 +1,54 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/fragment :: head('Home')}">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <th:block th:replace="~{fragments/fragment :: navbar}"> </th:block>
+    <div class="container">
+      <h1 class="text-center mb-4">Le nostre specialità!</h1>
+      <table th:if="${pizze.size() > 0}" class="table table-striped">
+        <thead>
+          <tr class="text-center">
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Image</th>
+            <th scope="col">Price</th>
+            <th scope="col">Dettaglio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            class="text-center"
+            th:each="pizza : ${pizze}"
+            th:object="${pizza}"
+          >
+            <th scope="row">[[*{id}]]</th>
+            <td>[[*{name}]]</td>
+            <td>[[*{description}]]</td>
+            <td>
+              <img
+                class="img-fluid"
+                style="width: 300px; height: 150px; object-fit: contain"
+                th:src="|/*{image}|"
+                alt=""
+              />
+            </td>
+            <td>[[*{price}]]</td>
+            <td>
+              <a class="btn btn-dark" th:href="@{pizzas/{id}(id=*{id})}">
+                Vai al dettaglio
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="text-center" th:unless="${pizze.size() > 0}">
+        Nessuna pizza trovata!
+      </h2>
+    </div>
+  </body>
+</html>

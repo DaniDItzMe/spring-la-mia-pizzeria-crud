@@ -1,0 +1,10 @@
+INSERT INTO pizza (name, description, image, price) VALUES ('Margherita', 'Pomodoro, mozzarella e basilico fresco', 'margherita.jpg', 6.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Diavola', 'Pomodoro, mozzarella e salame piccante', 'diavola.jpg', 8.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Quattro Formaggi', 'Mozzarella, gorgonzola, fontina e parmigiano', 'quattro-formaggi.jpg', 9.00);
+INSERT INTO pizza (name, description, image, price) VALUES ('Capricciosa', 'Pomodoro, mozzarella, prosciutto, funghi, olive e carciofi', 'capricciosa.jpg', 9.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Prosciutto e Funghi', 'Pomodoro, mozzarella, prosciutto cotto e funghi', 'prosciutto-funghi.jpg', 8.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Bufalina', 'Pomodoro, mozzarella di bufala, basilico e olio extravergine', 'bufalina.jpg', 9.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Vegetariana', 'Pomodoro, mozzarella, zucchine, melanzane, peperoni e olive', 'vegetariana.jpg', 9.00);
+INSERT INTO pizza (name, description, image, price) VALUES ('Tonno e Cipolla', 'Pomodoro, mozzarella, tonno e cipolla rossa', 'tonno-cipolla.jpg', 8.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Salsiccia', 'Pomodoro, mozzarella, salsiccia e friarielli', 'salsiccia.jpg', 9.50);
+INSERT INTO pizza (name, description, image, price) VALUES ('Parmigiana', 'Pomodoro, mozzarella, melanzane, parmigiano e basilico', 'parmigiana.jpg', 9.00);
