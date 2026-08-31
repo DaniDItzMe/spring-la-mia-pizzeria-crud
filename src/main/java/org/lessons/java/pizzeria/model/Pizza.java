@@ -9,7 +9,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "pizza")
@@ -19,14 +22,24 @@ public class Pizza {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(length = 30, nullable = false)
-    @NotBlank
+    @Column(nullable = false)
+    @Size(max = 30, message = "Il nome della pizza non puo superare i 30 caratteri.")
+    @NotBlank(message = "Il nome della pizza non puo essere nullo o vuoto")
     private String name;
 
-    @Column(length = 30, nullable = false)
-    @NotBlank
+    @Column(nullable = false)
+    @Size(max = 200, message = "La descrizione non può superare i 200 caratteri per limiti tecnici.")
+    @NotBlank(message = "La descrizione della pizza non puo essere nullo o vuoto.")
     @Lob
     private String description;
+
+    @Column(nullable = false)
+    private String image;
+
+    @Column(nullable = false)
+    @NotNull(message = "La pizza deve avere un prezzo.")
+    @DecimalMin(value = "1", message = "La pizza deve avere un prezzo uguale o superiore a 1")
+    private BigDecimal price;
 
     public Integer getId() {
         return this.id;
@@ -67,12 +80,6 @@ public class Pizza {
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
-
-    @Column(length = 30, nullable = false)
-    private String image;
-
-    @Column(length = 30, nullable = false)
-    private BigDecimal price;
 
     @Override
     public String toString() {

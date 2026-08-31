@@ -8,6 +8,11 @@
     <th:block th:replace="~{fragments/fragment :: navbar}"> </th:block>
     <div class="container">
       <h1 class="text-center mb-4">Le nostre specialità!</h1>
+      <div class="d-flex justify-content-end mb-3">
+        <a class="btn btn-primary" th:href="@{/pizzas/create}"
+          >Aggiungi una pizza</a
+        >
+      </div>
       <table th:if="${pizze.size() > 0}" class="table table-striped">
         <thead>
           <tr class="text-center">
@@ -17,6 +22,7 @@
             <th scope="col">Image</th>
             <th scope="col">Price</th>
             <th scope="col">Dettaglio</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
@@ -33,14 +39,75 @@
                 class="img-fluid"
                 style="width: 300px; height: 150px; object-fit: contain"
                 th:src="|/*{image}|"
-                alt=""
+                th:alt="*{name}"
               />
             </td>
-            <td>[[*{price}]]</td>
+            <td class="text-success fw-bold">[[*{price}]]€</td>
             <td>
-              <a class="btn btn-dark" th:href="@{pizzas/{id}(id=*{id})}">
-                Vai al dettaglio
+              <a class="btn btn-dark" th:href="@{/pizzas/{id}(id=*{id})}">
+                Mostra
               </a>
+            </td>
+            <td>
+              <a
+                class="btn btn-success"
+                th:href="@{/pizzas/edit/{id}(id=*{id})}"
+              >
+                Aggiorna
+              </a>
+            </td>
+            <td>
+              <button
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                th:data-bs-target="'#delete-modal-' + *{id}"
+              >
+                Elimina
+              </button>
+
+              <div
+                class="modal fade"
+                th:id="'delete-modal-' + *{id}"
+                tabindex="-1"
+                aria-labelledby="delete-modal"
+                aria-hidden="true"
+              >
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        Elimina [[*{name}]]
+                      </h1>
+                      <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="modal-body">
+                      Sei sicuro di voler eliminare la pizza [[*{name}]]?
+                    </div>
+                    <div class="modal-footer">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal"
+                      >
+                        Chiudi
+                      </button>
+                      <form
+                        th:action="@{/pizzas/delete/{id}(id=*{id})}"
+                        method="post"
+                      >
+                        <button type="submit" class="btn btn-danger">
+                          Elimina
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -50,5 +117,9 @@
         Nessuna pizza trovata!
       </h2>
     </div>
+
+    <script
+      th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
+    ></script>
   </body>
 </html>
